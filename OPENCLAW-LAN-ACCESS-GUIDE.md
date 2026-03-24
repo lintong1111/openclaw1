@@ -106,7 +106,8 @@ nano ~/.openclaw/openclaw.json
       "token": "your_token_here"
     },
     "controlUi": {
-      "allowInsecureAuth": true
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
     },
     "tailscale": {
       "mode": "off",
@@ -254,21 +255,28 @@ Tailscale 可以提供更安全的远程访问方式，同时保持内网访问�
 
 ### Q1: 浏览器显示 "disconnected (1008)" 错误
 
-**错误信息**：
+**错误信息**（旧版 OpenClaw）：
 
 ```
 disconnected (1008): control ui requires HTTPS or localhost (secure context)
 ```
 
+**错误信息**（OpenClaw 2026.3.x 及以上版本）：
+
+```
+disconnected (1008): control ui requires device identity (use HTTPS or localhost secure context)
+```
+
 **解决方案**：
 
-确保已在配置文件中添加 `controlUi.allowInsecureAuth: true`：
+确保已在配置文件中添加 `controlUi.allowInsecureAuth: true` 和 `controlUi.dangerouslyDisableDeviceAuth: true`：
 
 ```json
 {
   "gateway": {
     "controlUi": {
-      "allowInsecureAuth": true
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
     }
   }
 }
@@ -360,7 +368,8 @@ openclaw gateway restart
       "token": "your_token_here"
     },
     "controlUi": {
-      "allowInsecureAuth": false
+      "allowInsecureAuth": false,
+      "dangerouslyDisableDeviceAuth": false
     }
   }
 }
@@ -382,7 +391,8 @@ openclaw gateway restart
 |------|------|--------|
 | `gateway.bind` | 网络绑定模式 | `loopback`(仅本地), `lan`(局域网) |
 | `gateway.port` | 服务端口 | 默认 `18789` |
-| `controlUi.allowInsecureAuth` | 允许 HTTP 认证 | `true`(允许), `false`(禁止) |
+| `controlUi.allowInsecureAuth` | 允许 HTTP 认证（OpenClaw < 2026.3） | `true`(允许), `false`(禁止) |
+| `controlUi.dangerouslyDisableDeviceAuth` | 禁用设备身份检查（OpenClaw ≥ 2026.3） | `true`(禁用), `false`(启用) |
 | `auth.mode` | 认证模式 | `token` |
 | `auth.token` | 访问令牌 | 随机字符串 |
 
@@ -396,8 +406,9 @@ openclaw gateway restart
 
 ## 版本信息
 
-- 文档版本: 1.0
+- 文档版本: 1.1
 - 创建日期: 2026-01-29
-- 支持的 OpenClaw 版本: 2026.1.24-3+
+- 更新日期: 2026-03-25
+- 支持的 OpenClaw 版本: 2026.1.24-3+ 及 2026.3.x+
 
 **注意**：请妥善保管您的 Token 和 API Key，定期检查访问日志以确保安全。
